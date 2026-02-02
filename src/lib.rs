@@ -1,4 +1,4 @@
-use std::net::SocketAddr;
+use std::net::{SocketAddr, Ipv6Addr};
 use std::str::FromStr;
 use std::sync::Arc;
 
@@ -45,7 +45,7 @@ pub async fn listen_tcp(
     port: u16,
     gateway_origin: GatewayUri,
 ) -> Result<tokio::task::JoinHandle<Result<(), BoxError>>, BoxError> {
-    let addr = SocketAddr::from(([0, 0, 0, 0], port));
+    let addr = SocketAddr::from((Ipv6Addr::UNSPECIFIED, port));
     let listener = TcpListener::bind(addr).await?;
     println!("OHTTP relay listening on tcp://{}", addr);
     ohttp_relay(listener, RelayConfig::new_with_default_client(gateway_origin)).await
